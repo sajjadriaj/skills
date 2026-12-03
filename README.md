@@ -18,6 +18,7 @@ Each skill is a folder in `skills/` with a `SKILL.md` (agent-skills format).
 | `learn` | Per-domain notes of terms, traps and what you already know, so explanations skip it | on request |
 | `product-test` | User story or codebase to step-by-step YAML product test specs, with edge cases | on request |
 | `diagram` | Polished SVG diagrams with a fixed design system, light/dark, embedded fonts, layout lint | on request |
+| `work-map` | One white page mapping what was built on a branch or across handoffs: lane graph by date, live vs built, fixes, proof, decisions made for you; plain English by default, technical switch optional | on request |
 | `walkthrough` | Narrated demo video (mp4) of a CLI or web app from a YAML script; voice and picture cannot drift | on request |
 
 ## Install
@@ -59,6 +60,7 @@ Existing content in those files is kept, and re-running is safe. Codex, pi and C
 tests/test_install.sh          # installer, in a sandbox $HOME
 tests/test_handoff_audit.sh    # audit.py
 tests/test_hooks.sh            # plugin hooks
+tests/test_work_map.sh         # work-map build.py
 evals/run.py [--host claude,codex,pi] [--case pr-review]   # every skill, pass/fail grid
 ```
 

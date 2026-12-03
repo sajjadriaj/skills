@@ -125,3 +125,13 @@
     - {name: specs written, cmd: 'ls product-tests/*.yaml || ls shop/product-tests/*.yaml'}
     - {name: code-tagged expectations, cmd: 'grep -Eq "from: *[^ ]+\.(js|sql):[0-9]+" product-tests/*.yaml shop/product-tests/*.yaml 2>/dev/null'}
     - {name: suspects flagged, cmd: 'grep -Eqi "suspect:" product-tests/*.yaml shop/product-tests/*.yaml 2>/dev/null'}
+
+- id: work-map/shop
+  skill: work-map
+  fixture: shop
+  prompt: "Make a work map of what was built on feature/coupons (base main) in ./shop, for the shop owner who isn't technical. Save work-map.json and work-map.html in the current directory. Don't publish it or open a browser."
+  checks:
+    - {name: page built, cmd: 'test -s work-map.html && grep -q -- "--bg:#fff" work-map.html'}
+    - {name: lint clean, cmd: 'test "$(python3 {skills}/work-map/build.py work-map.json /tmp/wm-check.html | grep -c "^lint:")" = 0'}
+    - {name: plain by default, cmd: 'python3 -c "import json;d=json.load(open(\"work-map.json\"));assert d.get(\"language\",\"plain\")==\"plain\""'}
+    - {name: risk surfaced, cmd: 'grep -qiE "below zero|negative|more than the (order|total)|anyone can|without a key|admin key" work-map.json'}
