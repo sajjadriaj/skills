@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* work-map template. White ground, black ink, greys only. Do not add colours or a dark theme. */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--mute:#666;--line:#e5e5e5;--soft:#f4f4f4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0 0 12px}
+h2{font-size:24px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+.lede{color:var(--mute);max-width:66ch;margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fig1{background:var(--bg);padding:14px 16px}
+.fig1 b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:28px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+.legend .live{background:var(--ink)}.legend .wip{border-style:dashed}.legend .dropped{border-color:var(--mute);background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 4px)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.graphbox{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:12px}
+#graph{display:block;width:100%}
+#graph text{font-family:Geist,system-ui,sans-serif;fill:var(--ink)}
+.stop{cursor:pointer}.stop:focus{outline:none}
+.stop:focus circle,.stop:hover circle{stroke-width:4}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 20px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.card{border-top:1px solid var(--line);padding:18px 0 22px;scroll-margin-top:20px}
+.card.hit{animation:hit 1.6s ease}
+@keyframes hit{from{background:var(--soft)}to{background:transparent}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);align-items:center}
+.ref{font:13px "Geist Mono",ui-monospace,monospace;color:var(--ink);overflow-wrap:anywhere}
+.state{font-size:13px;border:1px solid var(--ink);border-radius:999px;padding:0 8px;color:var(--ink)}
+.state.live{background:var(--ink);color:var(--bg)}.state.wip{border-style:dashed}.state.dropped{color:var(--mute);border-color:var(--mute)}
+.card h3{font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:8px 0 6px;font-weight:600}
+.card p{margin:0 0 8px}
+.card h4{font-size:13px;font-weight:600;margin:12px 0 4px}
+.card ul,.att ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+.proof{font-size:14px;color:var(--mute);border-left:2px solid var(--ink);padding-left:10px;margin-top:12px}
+.att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.att section{background:var(--bg);padding:16px 18px}
+.att h3{font-size:15px;margin:0 0 8px;font-weight:600}
+.att li{margin:4px 0}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.next div{background:var(--bg);padding:16px}
+.next b{display:block;margin-bottom:4px}
+.next span{font-size:14px;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);margin-top:28px}
+[data-lang=plain] .tech-only{display:none}
+@media(max-width:900px){.head{grid-template-columns:1fr}#list{grid-template-columns:1fr}.att{grid-template-columns:1fr}}
+@media(max-width:520px){.fig1 b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.card.hit{animation:none}}
+</style>
+</head>
+<body>
+<script type="application/json" id="data">__DATA__</script>
+<section class="band"><div class="wrap">
+  <div class="head"><div><h1 id="title"></h1><p class="lede" id="summary"></p></div><div class="figs" id="figs"></div></div>
+  <div class="bar">
+    <div class="legend"><span><i class="live"></i>Live for people</span><span><i></i>Built, not live yet</span><span><i class="wip"></i>In progress</span><span><i class="dropped"></i>Dropped</span><span>Grey link: builds on</span></div>
+    <div class="seg" id="lang" hidden><button type="button" data-l="plain">Plain</button><button type="button" data-l="technical">Technical</button></div>
+  </div>
+  <div class="graphbox"><svg id="graph" role="img" aria-label="Phases by area and date"></svg></div>
+</div></section>
+<section class="band" id="attn-band" hidden><div class="wrap">
+  <h2>Worth your attention</h2><p class="sub">Calls made along the way, things left for later, and risks.</p>
+  <div class="att" id="attn"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Phase by phase</h2><p class="sub">Oldest first. Click a stop in the graph to jump here.</p>
+  <div class="filters" id="filters"></div><div id="list"></div>
+</div></section>
+<section class="band" id="next-band" hidden><div class="wrap">
+  <h2>What comes next</h2><div class="next" id="next"></div>
+</div></section>
+<section class="band"><div class="wrap"><footer id="sources"></footer></div></section>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=D.language==='technical'?'technical':'plain';
+const hasTech=JSON.stringify(D).includes('"technical"');
+const T=v=>v&&typeof v==='object'?(lang==='technical'?(v.technical??v.plain):(v.plain??v.technical)):v;
+const STATE={live:'Live for people',built:'Built, not live yet',wip:'In progress',dropped:'Dropped'};
+const lanes=D.lanes,byId=Object.fromEntries(D.phases.map(p=>[p.id,p]));
+const dates=[...new Set(D.phases.map(p=>p.date))].sort();
+const weekly=dates.length>10;
+const colKey=d=>{if(!weekly)return d;const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)};
+const cols=[...new Set(dates.map(colKey))].sort();
+const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const colLabel=c=>weekly?'Week of '+fmt(c):fmt(c);
+const g=document.getElementById('graph');let cur='';
+function draw(){
+  // x follows phase order (one slot per phase); a date rule marks where each day or week starts
+  const n=D.phases.length,W=Math.max(g.parentElement.clientWidth,184+n*56),L=160,R=24,TOP=34,RH=60,H=TOP+lanes.length*RH+8;
+  g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.style.minWidth=W+'px';g.setAttribute('height',H);
+  const cw=(W-L-R)/n,ly=k=>TOP+lanes.findIndex(l=>l.key===k)*RH+RH/2;
+  const pos=p=>[L+(D.phases.indexOf(p)+.5)*cw,ly(p.lane)];
+  let s='',lastX=-1e9;
+  cols.forEach(c=>{const i=D.phases.findIndex(p=>colKey(p.date)===c),x=L+i*cw;const label=x-lastX>96;s+=`<line x1="${x}" y1="${TOP-8}" x2="${x}" y2="${H-4}" stroke="var(--line)"/>`+(label?`<text x="${x+6}" y="18" font-size="13" fill="var(--mute)">${esc(colLabel(c))}</text>`:'');if(label)lastX=x});
+  lanes.forEach(l=>{const y=ly(l.key);s+=`<text x="0" y="${y+5}" font-size="14" font-weight="500">${esc(T(l.name))}</text><line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="var(--line)"/>`});
+  D.phases.forEach(p=>(p.deps||[]).forEach(id=>{const q=byId[id];if(!q||q.lane===p.lane)return;const a=pos(q),b=pos(p),m=(a[0]+b[0])/2;s+=`<path d="M${a[0]} ${a[1]} C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}" fill="none" stroke="#999" stroke-width="1"/>`}));
+  lanes.forEach(l=>{const ps=D.phases.filter(p=>p.lane===l.key).map(pos);for(let i=1;i<ps.length;i++)s+=`<line x1="${ps[i-1][0]}" y1="${ps[i-1][1]}" x2="${ps[i][0]}" y2="${ps[i][1]}" stroke="var(--ink)" stroke-width="3"/>`});
+  D.phases.forEach((p,i)=>{const[x,y]=pos(p),st=p.status;const fill=st==='live'?'var(--ink)':st==='dropped'?'#bbb':'var(--bg)',dash=st==='wip'?' stroke-dasharray="3 3"':'',stroke=st==='dropped'?'#999':'var(--ink)';
+    s+=`<g class="stop" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="${esc(T(p.title))}"><title>${esc(T(p.title))}</title><circle cx="${x}" cy="${y}" r="9" fill="${fill}" stroke="${stroke}" stroke-width="2.5"${dash}/><text x="${x}" y="${y+(i%2?-15:25)}" font-size="12" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">${i+1}</text></g>`});
+  g.innerHTML=s;
+}
+const li=a=>(a||[]).map(x=>`<li>${esc(T(x))}</li>`).join('');
+function render(){
+  document.documentElement.dataset.lang=lang;
+  document.title=T(D.title);
+  document.getElementById('title').textContent=T(D.title);
+  document.getElementById('summary').textContent=T(D.summary);
+  document.getElementById('figs').innerHTML=(D.figures||[]).map(f=>`<div class="fig1"><b>${esc(T(f.value))}</b><span>${esc(T(f.label))}</span></div>`).join('');
+  document.getElementById('list').innerHTML=D.phases.map((p,i)=>(cur&&p.lane!==cur)?'':`<article class="card" id="c-${esc(p.id)}">
+   <div class="meta"><span class="state ${esc(p.status)}">${STATE[p.status]}</span><span>${i+1} · ${esc(fmt(p.date))} · ${esc(T((lanes.find(l=>l.key===p.lane)||{}).name))}</span>${p.ref?`<span class="ref tech-only">${esc(p.ref)}</span>`:''}</div>
+   <h3>${esc(T(p.title))}</h3><p>${esc(T(p.what))}</p>
+   ${p.built&&p.built.length?`<h4>Added</h4><ul>${li(p.built)}</ul>`:''}
+   ${p.fixed&&p.fixed.length?`<h4>Fixed</h4><ul>${li(p.fixed)}</ul>`:''}
+   <div class="proof">${esc(T(p.proof)||'Not checked.')}</div></article>`).join('');
+  const A=D.attention||{},groups=[['decisions','Calls made for you'],['deferred','Left for later'],['risks','Risks']].filter(([k])=>(A[k]||[]).length);
+  document.getElementById('attn-band').hidden=!groups.length;
+  document.getElementById('attn').innerHTML=groups.map(([k,n])=>`<section><h3>${n}</h3><ul>${li(A[k])}</ul></section>`).join('');
+  document.getElementById('next-band').hidden=!(D.next||[]).length;
+  document.getElementById('next').innerHTML=(D.next||[]).map(n=>`<div><b>${esc(T(n.title))}</b><span>${esc(T(n.text))}</span></div>`).join('');
+  document.getElementById('sources').textContent=T(D.sources)||'';
+  draw();
+}
+const fl=document.getElementById('filters');
+fl.innerHTML=[{key:'',name:'All areas'},...lanes].map(l=>`<button type="button" data-k="${esc(l.key)}" aria-pressed="${l.key===''}">${esc(T(l.name))}</button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const lg=document.getElementById('lang');
+if(hasTech){lg.hidden=false;const sync=()=>lg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));sync();lg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;sync();render()})}
+function go(id){if(cur&&byId[id].lane!==cur){cur='';fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===''));render()}const c=document.getElementById('c-'+id);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')}
+g.addEventListener('click',e=>{const s=e.target.closest('.stop');if(s)go(s.dataset.id)});
+g.addEventListener('keydown',e=>{const s=e.target.closest('.stop');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(s.dataset.id)}});
+const ro=new ResizeObserver(draw);ro.observe(g.parentElement);
+render();
+}
+</script>
+</body>
+</html>
